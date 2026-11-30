@@ -4,7 +4,7 @@ footer.site-footer#contact
       each column in footerColumns
         .site-footer__column
           h2.site-footer__heading #{column.heading}
-          ul.site-footer__link
+          ul.site-footer__links
             each link in column.links
              li
               a(href=link.href) #{link.label}
