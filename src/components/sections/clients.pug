@@ -1,0 +1,23 @@
+section.clients(aria-labelledby="clients-title")
+.container
+  .stats
+    each stat, i in stats
+      .stats__item
+        p.stats__number #{stat.number}
+          p.stats__label #{stat.label}
+    .clients__intro
+      h2#clients-title.section-title Clients & kind words
+        p.section-lead Some of the clients that trusted us with their brands.
+
+    ul.clients__logos(aria-label="Clients")
+      each client, i in clientLogos
+        li(class=`clients__logo ${client.modifier}`) #{client.name}
+
+    blockquote.testimonial
+      p.testimonial__quote "Keepsake turned a vague brief into a brand we are proud of. The team was fast, honest about trade-offs, and obsessed with the details."
+      .testimonial__author
+        span.testimonial__avatar(aria-hidden="true")
+        div
+          p.testimonial__name Olena Marchenko
+          p.testimonial__role Marketing Lead, Nordly
+

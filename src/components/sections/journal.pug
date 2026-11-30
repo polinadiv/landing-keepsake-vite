@@ -1,0 +1,14 @@
+section.journal#journal(aria-labelledby="journal-title")
+.container
+h2#journal-title.section-title From the journal
+p.section-lead Notes on process, case studies, and things that inspire us.
+.journal-grid
+    each post, i in journalPosts
+        article.journal-card
+            +picture(post.image, post.alt, 400, 240, 'journal-card__image')
+            p.journal-card__meta
+                time(datetime=post.date) #{post.date}
+                |  — #{post.category}
+            h3.journal-card__title #{post.title}
+            p.journal-card__excerpt #{post.excerpt}
+            a.journal-card__link(href="#journal" aria-label=`Read more: ${post.title}`) Read more →

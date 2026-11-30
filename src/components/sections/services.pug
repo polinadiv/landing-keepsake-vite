@@ -1,0 +1,19 @@
+section.services#services(aria-labelledby="services-title")
+.container
+h2#services-title.section-title What do we do
+p.section-lead We are a small boutique design and motion studio who helps brands reach their true potential and thrive.
+.services-grid
+    each service, i in services
+        article.service-card
+            .service-card__icon
+                case service.icon
+                    when 'web'
+                        +icon('web')
+                    when 'motion'
+                        +icon('motion')
+                    when 'print'
+                        +icon('print')
+                    default
+                        +icon('heart')
+            h3.service-card__title #{service.title}
+            p.service-card__text #{service.text}

@@ -1,0 +1,20 @@
+section.works#works(aria-labelledby="works-title")
+.container
+h2#works-title.section-title Our awesome works
+.works-filter
+    each category, i in filterCategories
+        input.works-filter__input(
+            type="radio"
+            id=category.id
+            name="works-filter"
+            value=category.value
+            checked=category.checked
+        )
+        label.works-filter__label(for=category.id) #{category.label}
+
+.works-grid
+    each work, i in works
+        +work-card(work)
+
+.works__more
+    +btn('Load more works', '#works', 'outline')

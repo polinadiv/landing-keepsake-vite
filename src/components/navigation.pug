@@ -1,0 +1,5 @@
+nav.site-nav(aria-label="Main navigation")
+  ul.site-nav__list
+    each item, i in navItems
+      li.site-nav__item
+        a.site-nav__link(href=item.href class={'site-nav__link--active': item.active} aria-current=item.active ? 'page' : undefined) #{item.label}

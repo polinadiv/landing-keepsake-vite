@@ -4,14 +4,7 @@ import path from 'path'
 
 export default {
     plugins: [
-        vituum({
-            imports: {
-                filenamePattern: {
-                    '+.css': [],
-                    '+.scss': []
-                }
-            },
-        }),
+        vituum(),
         pug({root: './src'}),
     ],
     resolve: {
