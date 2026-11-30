@@ -1,34 +1,38 @@
+@use 'sass:map';
+@use '../utils' as *;
 .btn {
-  min-height: 44px;
-  padding: 12px 24px;
+  min-height: rem(44px);
+  padding: rem(12px) rem(24px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid transparent;
-  font-family: 'Oswald', sans-serif;
-  font-size: 13px;
+  font-family: map.get($fonts, 'heading');
+  font-size: rem(13px);
   letter-spacing: 1px;
   text-align: center;
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
-}
-.btn-primary {
-  color: #fff;
-  background: #fa565b;
-  border-color: #fa565b;
-}
-.btn-primary:hover {
-  background: #e9484e;
-  border-color: #e9484e;
-}
-.btn-outline {
-  color: #252629;
-  background: transparent;
-  border-color: #dfe2e4;
-}
-.btn-outline:hover {
-  color: #fff;
-  background: #252629;
-  border-color: #252629;
+  &-primary {
+    color: var(--color-white);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    &:hover {
+      background: #e9484e;
+      border-color: #e9484e;
+    }
+
+  }
+  &-outline {
+    color: var(--color-dark);
+    background: transparent;
+    border-color: var(--color-border);
+    &:hover {
+      color: var(--color-white);
+      background: var(--color-dark);
+      border-color: var(--color-dark);
+    }
+
+  }
 }

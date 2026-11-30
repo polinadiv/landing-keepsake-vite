@@ -1,0 +1,30 @@
+@use 'sass:map';
+$colors: (
+        'accent': #fa565b,
+        'dark': #252629,
+        'light': #f0f3f4,
+        'white': #fff,
+        'text': #707780,
+        'border': #e1e4e6,
+        'mint': #27cdbd,
+);
+$fonts: (
+        'body': ('Open Sans', Arial, sans-serif),
+        'heading': ('Oswald', Arial, sans-serif),
+);
+$spacing: (
+        'xs': 8px,
+        'sm': 16px,
+        'md': 24px,
+        'lg': 40px,
+        'xl': 72px,
+);
+$breakpoints: (
+        'md': 768px,
+        'lg': 1280px,
+);
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+}

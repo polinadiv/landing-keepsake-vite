@@ -1,0 +1,116 @@
+@use '../utils' as *;
+.site-footer {
+  padding: rem(52px) 0 rem(24px);
+  color: var(--color-white);
+  background: var(--color-dark);
+  .container {
+    width: min(100% - rem(80px), rem(1140px));
+  }
+  &__columns {
+    padding-bottom: rem(42px);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(32px);
+  }
+  &__column {
+    min-width: 0;
+  }
+  &__heading {
+    margin-bottom: rem(16px);
+    color: var(--color-white);
+    font-size: rem(16px);
+    text-transform: uppercase;
+  }
+  &__links {
+    display: grid;
+    gap: rem(8px);
+    a {
+      color: var(--color-text);
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-white);
+      }
+    }
+
+  }
+  &__newsletter {
+    p {
+      color: var(--color-text);
+      font-size: rem(14px);
+    }
+  }
+  &__bottom {
+    padding-top: rem(20px);
+    display: flex;
+    flex-direction: column;
+    gap: rem(16px);
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    p {
+      color: var(--color-text);
+      font-size: rem(13px);
+    }
+
+  }
+  &__socials {
+    display: flex;
+    gap: rem(10px);
+    a {
+      width: rem(30px);
+      height: rem(30px);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--color-white);
+      background: rgb(255 255 255 / 12%);
+      font-size: rem(12px);
+
+      &:hover,
+      &:focus-visible {
+        background: var(--color-accent);
+      }
+    }
+
+  }
+}
+.newsletter-form {
+  margin-top: rem(12px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: rem(8px);
+  input[type='email'] {
+    min-width: 0;
+    min-height: rem(20px);
+    padding: rem(6px) rem(12px);
+    color: var(--color-white);
+    background: var(--color-dark);
+    border: 1px solid rgb(255 255 255 / 20%);
+  }
+  &__privacy {
+    margin-top: rem(4px);
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: rem(8px);
+    color: var(--color-text);
+    font-size: rem(13px);
+    input {
+      accent-color: var(--color-accent);
+    }
+
+  }
+}
+@include mq('md') {
+  .site-footer {
+    &__columns {
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: rem(48px);
+    }
+    &__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+  }
+}
