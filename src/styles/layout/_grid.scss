@@ -1,8 +1,10 @@
 @use '../utils' as *;
+
 .container {
   width: min(100% - rem(48px), rem(1200px));
   margin-inline: auto;
 }
+
 .works-grid,
 .services-grid,
 .journal-grid {
@@ -10,19 +12,23 @@
   grid-template-columns: 1fr;
   gap: rem(16px);
 }
+
 @include mq('md') {
   .works-grid,
   .journal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 @include mq('lg') {
   .works-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
   .services-grid,
   .journal-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

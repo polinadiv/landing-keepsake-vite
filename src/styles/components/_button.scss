@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use '../utils' as *;
+
 .btn {
   min-height: rem(44px);
   padding: rem(12px) rem(24px);
@@ -14,20 +15,24 @@
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+
   &-primary {
     color: var(--color-white);
     background: var(--color-accent);
     border-color: var(--color-accent);
+
     &:hover {
       background: #e9484e;
       border-color: #e9484e;
     }
 
   }
+
   &-outline {
     color: var(--color-dark);
     background: transparent;
     border-color: var(--color-border);
+
     &:hover {
       color: var(--color-white);
       background: var(--color-dark);

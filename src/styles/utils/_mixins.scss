@@ -1,14 +1,17 @@
 @use 'sass:map';
 @use 'sass:math';
 @use 'variables' as *;
+
 @function rem($px, $base: 16px) {
   @return math.div($px, $base) * 1rem;
 }
+
 @mixin mq($breakpoint) {
   @media (min-width: map.get($breakpoints, $breakpoint)) {
     @content;
   }
 }
+
 @mixin visually-hidden {
   position: absolute;
   width: 1px;
@@ -16,14 +19,16 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
+
 @mixin focus-ring($color: #fa565b) {
   outline: 2px solid $color;
   outline-offset: 3px;
 }
+
 @mixin flex-center($direction: row) {
   display: flex;
   flex-direction: $direction;
